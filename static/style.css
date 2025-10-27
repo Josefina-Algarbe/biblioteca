@@ -1,0 +1,124 @@
+/* General styles */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(120deg, #a289fe80 0%, #66a6ff 100%);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 400px;
+    margin: 60px auto;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(60, 60, 120, 0.15);
+    padding: 32px 28px;
+}
+
+h1, h2 {
+    text-align: center;
+    color: #2d3a4b;
+    margin-bottom: 24px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+label {
+    font-weight: 500;
+    color: #3a4a5d;
+    margin-bottom: 4px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 80%;
+    max-width: 280px;
+    padding: 10px 12px;
+    border: 1px solid #b3c2d4;
+    border-radius: 8px;
+    font-size: 1rem;
+    background: hsla(258, 100%, 79%, 0.589);
+    transition: border 0.2s;
+    display: block;
+    margin: 0 auto;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+    border: 1.5px solid #66a6ff;
+    outline: none;
+}
+
+button, 
+input[type="submit"] {
+    background: linear-gradient(90deg, #66a6ff 0%, #89f7fe 100%);
+    color: #5e5a5a;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 8px;
+    width: 80%;
+    max-width: 200px;
+}
+
+button:hover, 
+input[type="submit"]:hover {
+    background: linear-gradient(90deg, #89f7fe 0%, #66a6ff 100%);
+}
+
+a {
+    color: #6e6d6d;  
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: #f0f0f0;   /* 👈 un blanco más tenue al pasar el mouse */
+    text-decoration: underline;
+}
+
+.error-message {
+    color: #e74c3c;
+    background: #ffeaea;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.success-message {
+    color: #27ae60;
+    background: #eafaf1;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+/* Home page styles */
+.home-welcome {
+    text-align: center;
+    margin-top: 40px;
+    color: #2d3a4b;
+    font-size: 1.3rem;
+}
+
+.logout-btn {
+    display: block;
+    margin: 32px auto 0 auto;
+    width: 100%;
+    max-width: 200px;
+}

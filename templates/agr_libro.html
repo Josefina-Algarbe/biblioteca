@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Biblioteca</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Biblioteca</h2>
+
+        <form method="POST" action="{{ url_for('buscar_libro') }}">
+            <input type="text" name="termino" placeholder="Buscar por título o autor" required>
+            <button type="submit">Buscar</button>
+        </form>
+
+        <ul>
+            {% for libro in libros %}
+                <li><strong>{{ libro['titulo'] }}</strong> - {{ libro['autor'] }}</li>
+                <li><strong>{{ libro['anio'] }}</strong> - {{ libro['genero'] }}</li>
+            {% endfor %}
+        </ul>
+
+        <a href="{{ url_for('agr_libro') }}">Agregar libro</a><br>
+        <a href="{{ url_for('home') }}">Volver al inicio</a>
+    </div>
+</body>
+</html>

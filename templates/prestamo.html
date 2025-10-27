@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Préstamos</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<div class="container-fluid">
+    <a class="navbar-brand" href="{{ url_for('biblioteca') }}">📚 Biblioteca</a>
+    <div class="d-flex">
+    <a href="{{ url_for('nuevo_prestamo') }}" class="btn btn-success me-2">➕ Nuevo Préstamo</a>
+    <a href="{{ url_for('logout') }}" class="btn btn-outline-light">Cerrar sesión</a>
+    </div>
+</div>
+</nav>
+
+<div class="container mt-5">
+<h2 class="mb-4 text-center">Lista de Préstamos</h2>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+    {% endif %}
+{% endwith %}
+
+{% if prestamo %}
+    <table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+        <th>ID</th>
+        <th>Libro</th>
+        <th>Usuario</th>
+        <th>Fecha de Préstamo</th>
+        <th>Fecha de Devolución</th>
+        <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for p in prestamo %}
+        <tr>
+        <td>{{ p.id }}</td>
+        <td>{{ p.libro_titulo }}</td>
+        <td>{{ p.usuario }}</td>
+        <td>{{ p.fecha_prestamo }}</td>
+        <td>{{ p.fecha_devolucion if p.fecha_devolucion else 'No devuelto' }}</td>
+        <td>
+            <a href="{{ url_for('devolver_prestamo', id=p.id) }}" class="btn btn-sm btn-primary">Devolver</a>
+            <a href="{{ url_for('eliminar_prestamo', id=p.id) }}" class="btn btn-sm btn-danger">Eliminar</a>
+        </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+    </table>
+{% else %}
+    <div class="alert alert-info text-center">No hay préstamos registrados.</div>
+{% endif %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

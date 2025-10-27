@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Biblioteca</title>
+    <style>
+        body { font-family: Arial; margin: 40px; background: #f5f5f5; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; border-bottom: 1px solid #ccc; text-align: left; }
+        a { text-decoration: none; color: blue; }
+        button { padding: 5px 10px; border: none; cursor: pointer; border-radius: 4px; }
+        .btn-editar { background-color: #ffc107; color: white; }
+        .btn-eliminar { background-color: #dc3545; color: white; }
+        .btn-agregar { background-color: #28a745; color: white; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <h1>📚 Biblioteca</h1>
+
+    <form method="POST" action="/agr_libro">
+        <input type="text" name="titulo" placeholder="Título" required>
+        <input type="text" name="autor" placeholder="Autor" required>
+        <input type="number" name="anio" placeholder="anio" required>
+        <input type="text" name="genero" placeholder="genero" required>
+        <button type="submit" class="btn-agregar">Agregar</button>
+    </form>
+
+    <form method="POST" action="/buscar_libro" style="margin-top:10px;">
+        <input type="text" name="termino" placeholder="Buscar por título o autor">
+        <button type="submit">Buscar</button>
+    </form>
+
+    <table>
+        <tr>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>anio</th>
+            <th>genero</th>
+            <th>Acciones</th>
+        </tr>
+        {% for libro in libros %}
+        <tr>
+            <td>{{ libro['titulo'] }}</td>
+            <td>{{ libro['autor'] }}</td>
+            <td>{{ libro['anio'] }}</td>
+            <td>{{ libro['genero'] }}</td>
+            <td>
+                <a href="/editar_libro/{{ libro['id'] }}"><button class="btn-editar">Editar</button></a>
+                <a href="/eliminar_libro/{{ libro['id'] }}"><button class="btn-eliminar">Eliminar</button></a>
+                <a href="/prestamo/{{ libro['id'] }}"><button class="btn-prestamo">Prestamo</button></a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="/logout">Cerrar sesión</a>
+</body>
+</html>
